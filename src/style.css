@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    font-size: 1rem;
+    --main: 88 101 242;
+    --mainText: 255 255 255;
+    --mainHover: 70 80 193;
+    --from: 2 3 18;
+    --to: 3 5 31;
+}
+
+@media screen and (max-width: 800px), screen and (max-height: 600px) {
+    :root {
+        font-size: 0.3rem;
+    }
+}
+@media screen and (min-width: 800px) and (min-height: 600px) {
+    :root {
+        font-size: 0.425rem;
+    }
+}
+@media screen and (min-width: 1000px) and (min-height: 700px) {
+    :root {
+        font-size: 0.55rem;
+    }
+}
+@media screen and (min-width: 1100px) and (min-height: 700px) {
+    :root {
+        font-size: 0.6rem;
+    }
+}
+@media screen and (min-width: 1300px) and (min-height: 700px) {
+    :root {
+        font-size: 0.7rem;
+    }
+}
+@media screen and (min-width: 1400px) and (min-height: 700px) {
+    :root {
+        font-size: 0.75rem;
+    }
+}
+@media screen and (min-width: 1600px) and (min-height: 800px) {
+    :root {
+        font-size: 0.8rem;
+    }
+}
+@media screen and (min-width: 1750px) and (min-height: 900px) {
+    :root {
+        font-size: 0.9rem;
+    }
+}
+@media screen and (min-width: 1850px) and (min-height: 1000px) {
+    :root {
+        font-size: 1rem;
+    }
+}
+
+* {
+    user-select: none;
+    letter-spacing: 0.025em;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    --tw-ring-inset: inset;
+}
+
+* img {
+    pointer-events: none;
+}
+
+* input {
+    user-select: text;
+}
+
+html,
+body,
+#app {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-weight: 300;
+    --tw-text-opacity: 1;
+    color: rgb(255 255 255 / var(--tw-text-opacity, 1));
+}
+
+/* Scrollbar fina (trilho escuro) */
+.scrollbar-custom-grayscale::-webkit-scrollbar,
+.scrollbar-custom::-webkit-scrollbar {
+    margin-right: 1rem;
+    height: 0.25rem;
+    width: 0.25rem;
+}
+.scrollbar-custom-grayscale::-webkit-scrollbar-track,
+.scrollbar-custom::-webkit-scrollbar-track {
+    border-radius: 9999px;
+    background-color: rgb(0 0 0 / 0.4);
+}
+.scrollbar-custom::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    background-color: rgb(var(--main));
+}
+.scrollbar-custom-grayscale::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    @apply bg-white;
+}
+
+/* Dropdown / lista (vem de baixo) */
+.fade-down-enter-active,
+.fade-down-leave-active {
+    @apply transition;
+}
+.fade-down-enter-from,
+.fade-down-leave-to {
+    --tw-translate-y: 0.5rem;
+    transform: translate(var(--tw-translate-x), var(--tw-translate-y))
+        rotate(var(--tw-rotate)) skew(var(--tw-skew-x)) skewY(var(--tw-skew-y))
+        scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y));
+    opacity: 0;
+}
+
+/* Negrito branco dentro de mensagens com HTML */
+.message-html b,
+.message-html strong {
+    @apply font-bold text-white;
+}
+
+/* Tags de cor usadas no HTML das mensagens */
+yellow {
+    color: #d8a724;
+}
+green {
+    color: #8ac71e;
+}
+pink {
+    color: #c4168d;
+}
