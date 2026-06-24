@@ -49,7 +49,9 @@ const settings = useSettingsStore();
           </div>
         </div>
       </div>
-      <div class="absolute z-10 top-2 right-3 whitespace-nowrap opacity-50 text-xs">
+      <div
+        class="absolute z-10 top-2 right-3 whitespace-nowrap opacity-50 text-xs"
+      >
         {{ clock }}
       </div>
       <p
@@ -57,7 +59,9 @@ const settings = useSettingsStore();
         class="relative z-10 text-xs pt-1.5 text-white/70 message-html"
         v-html="message"
       ></p>
-      <p v-else class="relative z-10 text-xs pt-1.5 text-white/70">{{ message }}</p>
+      <p v-else class="relative z-10 text-xs pt-1.5 text-white/70">{{
+        message
+      }}</p>
     </div>
   </div>
 </template>

@@ -10,7 +10,8 @@ import Me from "@components/Me.vue";
 const settings = useSettingsStore();
 
 useNuiEvent("Chat", (e) => {
-  if (settings.inTimeout && settings.fnTimeout) clearTimeout(settings.fnTimeout);
+  if (settings.inTimeout && settings.fnTimeout)
+    clearTimeout(settings.fnTimeout);
   const { Tags, Block, Disabled } = e;
   settings.tags = ["GERAL", "OOC", ...Tags];
   settings.block = Block;
@@ -60,7 +61,13 @@ useNuiEvent("RemoveMe", (e) => {
 
 onMounted(() => {
   registerTheme({
-    main: { rgb: true, fromTo: true, hover: true, grayscaleCheck: true, default: "#5865f2" },
+    main: {
+      rgb: true,
+      fromTo: true,
+      hover: true,
+      grayscaleCheck: true,
+      default: "#5865f2",
+    },
     mainText: { rgb: true, default: "#ffffff" },
     chat: { variable: "chat", default: {} },
   });

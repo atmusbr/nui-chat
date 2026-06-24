@@ -13,12 +13,17 @@ const { chatInput } = storeToRefs(settings);
 
 const scrollLeft = () => {
   setTimeout(() => {
-    if (chatInput.value) chatInput.value.scrollLeft = chatInput.value.scrollWidth;
+    if (chatInput.value)
+      chatInput.value.scrollLeft = chatInput.value.scrollWidth;
   }, 0);
 };
 
 const restoreCursor = () => {
-  if (settings.chatMessage && settings.chatMessage.length > 0 && chatInput.value)
+  if (
+    settings.chatMessage &&
+    settings.chatMessage.length > 0 &&
+    chatInput.value
+  )
     setTimeout(
       () =>
         chatInput.value.setSelectionRange(
@@ -60,7 +65,8 @@ const selectTag = (tag) => {
   if (tag != settings.active) {
     settings.active = tag;
     nextTick(() => {
-      if (chatInput.value && !settings.disabled.includes(tag)) chatInput.value.focus();
+      if (chatInput.value && !settings.disabled.includes(tag))
+        chatInput.value.focus();
     });
   }
 };

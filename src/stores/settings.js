@@ -45,7 +45,8 @@ export const useSettingsStore = defineStore("settings", () => {
   });
 
   const reset = () => {
-    indexCommand.value = commands.value.length > 0 ? commands.value.length : null;
+    indexCommand.value =
+      commands.value.length > 0 ? commands.value.length : null;
   };
 
   const close = () => {
@@ -83,7 +84,9 @@ export const useSettingsStore = defineStore("settings", () => {
         themeColors.value[tag.toUpperCase()]?.letter) ||
       document.documentElement.style.getPropertyValue("--mainText"),
     tagMessages: (tag) =>
-      "GERAL" === tag ? messages.value : messages.value.filter((m) => m.Tag == tag),
+      "GERAL" === tag
+        ? messages.value
+        : messages.value.filter((m) => m.Tag == tag),
     getNotifications: () => {
       let val = true;
       if (localStorage && localStorage.getItem("chat:notifications"))

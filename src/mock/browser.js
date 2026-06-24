@@ -48,7 +48,7 @@ if (import.meta.env.DEV && isBrowser()) {
   };
 
   window.fetch = async (input, init) => {
-    const url = typeof input === "string" ? input : input?.url ?? "";
+    const url = typeof input === "string" ? input : (input?.url ?? "");
     const match = /^https?:\/\/(?:chat|vrp|nui-fallback)\/(.+)$/.exec(url);
     if (!match) return realFetch(input, init);
 
@@ -87,16 +87,30 @@ if (import.meta.env.DEV && isBrowser()) {
   else document.addEventListener("DOMContentLoaded", applyAssets);
 
   // 4) Helpers para testar qualquer evento pelo console do navegador (window.nui).
-  const send = (Action, Payload) => window.postMessage({ Action, Payload }, "*");
+  const send = (Action, Payload) =>
+    window.postMessage({ Action, Payload }, "*");
 
   window.nui = {
     send,
     chat: (tags = ["RPG"], block = [], disabled = []) =>
       send("Chat", { Tags: tags, Block: block, Disabled: disabled }),
     message: (tag, author, message, html = false, highlight = false) =>
-      send("Message", { Tag: tag, Author: author, Message: message, Html: html, Highlight: highlight }),
+      send("Message", {
+        Tag: tag,
+        Author: author,
+        Message: message,
+        Html: html,
+        Highlight: highlight,
+      }),
     showMe: (id, author, message, x = 0.5, y = 0.4, postit = false) =>
-      send("ShowMe", { Id: id, Author: author, Message: message, X: x, Y: y, Postit: postit }),
+      send("ShowMe", {
+        Id: id,
+        Author: author,
+        Message: message,
+        X: x,
+        Y: y,
+        Postit: postit,
+      }),
     updateMe: (id, message, x, y) =>
       send("UpdateMe", { Id: id, Message: message, X: x, Y: y }),
     removeMe: (id) => send("RemoveMe", id),
@@ -104,9 +118,27 @@ if (import.meta.env.DEV && isBrowser()) {
 
   const seed = () => {
     send("Chat", { Tags: ["RPG"], Block: [], Disabled: [] });
-    send("Message", { Tag: "GERAL", Author: "Sistema", Message: "Bem-vindo ao chat!", Html: false, Highlight: false });
-    send("Message", { Tag: "OOC", Author: "Admin", Message: "[OOC] Servidor online.", Html: false, Highlight: false });
-    send("Message", { Tag: "RPG", Author: "NPC", Message: "Você chega na cidade.", Html: false, Highlight: true });
+    send("Message", {
+      Tag: "GERAL",
+      Author: "Sistema",
+      Message: "Bem-vindo ao chat!",
+      Html: false,
+      Highlight: false,
+    });
+    send("Message", {
+      Tag: "OOC",
+      Author: "Admin",
+      Message: "[OOC] Servidor online.",
+      Html: false,
+      Highlight: false,
+    });
+    send("Message", {
+      Tag: "RPG",
+      Author: "NPC",
+      Message: "Você chega na cidade.",
+      Html: false,
+      Highlight: true,
+    });
 
     console.log(
       [
